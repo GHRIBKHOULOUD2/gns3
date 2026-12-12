@@ -163,14 +163,6 @@ python agent.py "Check whether PC1 and PC2 can reach each other. Do not change a
 
 **Not built yet:** Trunking, STP, and Port Security pages; RIP and static routes as agent tools; a systematic evaluation of the agent on fault scenarios.
 
-## Limitations
-
-- The agent works on the live GNS3 project, not on the uploaded file. The upload only draws the topology.
-- VPCS forgets its IP when a node restarts, so IPs must be applied again after a restart.
-- Open vSwitch has no VLAN objects: a VLAN exists only as a tag on a port.
-- Do not use VALIDATE and the agent at the same time (both open device consoles).
-- Goal text, hostnames, IPs, and device output are sent to Google when the agent runs. Use lab values only and never real passwords.
-- LLM behavior varies between runs. The validators and the approval step keep the outcome safe.
 
 ## Project layout
 
