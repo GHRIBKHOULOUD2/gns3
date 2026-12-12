@@ -1,0 +1,37 @@
+sed -i 's/^ospfd=no/ospfd=yes/' /etc/frr/daemons
+/usr/lib/frr/frrinit.sh start
+vtysh
+show version
+
+
+cd C:\Users\MSI\confico-agent
+venv\Scripts\activate
+
+uvicorn server:app --reload
+vtysh -c "configure terminal" -c "interface lo" -c "ip address 10.2.2.1/24" -c "end" -c "write memory"
+
+
+
+. IP Addresses page (VALIDATE here first)
+Device	Interface	IP Address & Subnet Mask	Gateway
+frrouting-frr-1	eth0	192.168.10.1/24	
+frrouting-frr-1	eth1	192.168.1.1/24	
+frrouting-frr-2	eth0	192.168.10.2/24	
+frrouting-frr-2	eth1	192.168.2.1/24	
+PC1	Ethernet0	192.168.1.11/24	192.168.1.1
+PC2	Ethernet0	192.168.2.11/24	192.168.2.1
+
+
+
+4. Routing prot → STATIC
+Router	Destination network	Next hop
+frrouting-frr-1	192.168.2.0/24	192.168.10.2
+frrouting-frr-2	192.168.1.0/24	192.168.10.1
+
+
+
+on R2
+vtysh -c "configure terminal" -c "interface lo" -c "ip address 10.2.2.1/24" -c "end" -c "write memory"
+
+
+r1  ping -c 2 10.2.2.1
